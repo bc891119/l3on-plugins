@@ -3,6 +3,17 @@
 本檔格式依 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，版本號依 [Semantic Versioning](https://semver.org/lang/zh-TW/)。
 各外掛獨立編號，git tag 為 `<外掛名>--v<版本>`。
 
+## web-design 2.4.2 - 2026-12-08
+
+### Fixed
+
+- `logo.md`：交付清單示範縮寫指令 `export_logo.py logo.svg …`，對不上 `allowed-tools` 預先核准的完整指令，照抄會多一次確認或找不到腳本。現在指向 SKILL.md〈腳本〉。
+
+### Changed
+
+- 同一條規則寫在多處的，完整寫法只留在有來源的那一處，其他地方改成一句引用：方向稿通過條件、分層表上限、NN/g 四項、獨立審查的任務訊息、人工無障礙清單、〈不要做〉。`accessibility.md`「工具抓不到」清單補上拖曳替代與 axe 需人工判斷的目標尺寸（原本只列在 SKILL.md 第 8 步）；刪除〈常見錯誤〉。用詞統一：主要按鈕／主要動作、人工無障礙檢查、NN/g 項目名稱、素材交付對象寫「使用者」。
+- repo 首頁 README〈這個外掛會做什麼〉改為〈這些外掛會做什麼〉，SECURITY.md 同步。
+
 ## dev-workflow 1.0.2 - 2026-12-08
 
 ### Changed
