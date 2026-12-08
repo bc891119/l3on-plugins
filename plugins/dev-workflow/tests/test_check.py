@@ -49,6 +49,17 @@ class CheckTest(unittest.TestCase):
     def test_body_width(self):
         self.assertFail("feat: add x\n\n" + "b" * 73 + "\n", "第 3 行 73 欄")
 
+    def test_ai_attribution_any_case(self):
+        for line in (
+            "Co-Authored-By: Claude <noreply@anthropic.com>",
+            "Co-authored-by: Claude <noreply@anthropic.com>",
+            "co-authored-by : Claude <noreply@anthropic.com>",
+            "Generated with [Claude Code](https://claude.com/claude-code)",
+            "🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+        ):
+            with self.subTest(line=line):
+                self.assertFail(f"feat: add x\n\nbody\n\n{line}\n", "不加 AI 署名")
+
     def test_git_comments_and_scissors_ignored(self):
         msg = "feat: add x\n\nbody\n# Please enter the commit message\n"
         msg += "# ------------------------ >8 ------------------------\n" + "x" * 100 + "\n"

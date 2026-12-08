@@ -15,7 +15,8 @@ TYPES = "build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test"
 HEADER_RE = re.compile(rf"^({TYPES})(\([a-z0-9-]+\))?!?: \S")
 HEADER_MAX = 72  # 欄
 BODY_MAX = 72  # 欄
-FORBIDDEN = ("Co-Authored-By", "Generated with")
+# 不分大小寫：GitHub 文件寫 Co-authored-by，Claude Code 預設寫 Co-Authored-By；Generated with 前面常有 emoji
+FORBIDDEN_RE = re.compile(r"^\s*co-authored-by\s*:|^\W*generated with\b", re.IGNORECASE)
 GENERATED = ("Merge ", 'Revert "', "fixup! ", "squash! ", "amend! ")
 SCISSORS = "# ------------------------ >8 ------------------------"
 
@@ -45,7 +46,7 @@ def main() -> int:
     for n, line in enumerate(lines[2:], start=3):
         if width(line) > BODY_MAX and not re.match(r"\s*(https?://|\S+\.\S+/)", line):
             problems.append(f"第 {n} 行 {width(line)} 欄，上限 {BODY_MAX}")
-        if line.lstrip().startswith(FORBIDDEN):
+        if FORBIDDEN_RE.search(line):
             problems.append(f"第 {n} 行：不加 AI 署名")
     if problems:
         print("\n".join(problems))
