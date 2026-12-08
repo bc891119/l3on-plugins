@@ -5,7 +5,7 @@ description: Conventional Commits 1.0.0 撰寫規範（type、subject、body、�
 
 # Commit message 規範
 
-採 [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)。要不要自動 commit、提交前的檢查等流程規則由使用者或專案的 CLAUDE.md 決定；專案 CLAUDE.md 可加嚴本規範（例：卡號、影響範圍）。
+採 [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)。要不要自動 commit、提交前的檢查等流程規則由使用者或專案的 CLAUDE.md 決定；專案 CLAUDE.md 可加嚴本規範（例：卡號、共用模組的定義）。
 
 ## 一個 commit 一件事
 
