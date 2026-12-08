@@ -48,7 +48,8 @@ L3ON 的 Claude Code 外掛市集。
 
 - 只有 skill（說明檔）、供 skill 呼叫的腳本，和兩個唯讀的審查用 agent（web-design 的只有 Read，dev-workflow 的有 Read、Grep、Glob）；沒有 hook、沒有 MCP 伺服器、沒有常駐程式，也不蒐集任何使用資料。dev-workflow 的 `check.py` 只讀訊息檔或 stdin，不連網。
 - `designing-websites` 用 `allowed-tools` 預先核准四支內附腳本的確切指令：叫用這個 skill 的那一輪執行它們不再逐次確認，下一則訊息起恢復原本的權限（[官方說明](https://code.claude.com/docs/en/skills)）。下載 Chromium 不在核准範圍，照舊要確認。
-- 腳本的對外連線只有兩種，都在 skill 流程明確用到時才發生：第一次使用時下載 Chromium、截圖或無障礙掃描時頁面自己載入的外部資源（例如網頁字型）。
+- 腳本的對外連線只在 skill 流程明確用到時才發生：第一次使用時下載 Chromium；截圖或無障礙掃描時開啟你指定的網址（通常是本機的開發伺服器或 HTML 檔），以及頁面自己載入的外部資源（例如網頁字型）。
+- 安裝或更新外掛時，Claude Code 會依 `package-lock.json` 從 npm registry 裝 Playwright 與 axe-core，不執行套件的安裝腳本（[官方說明](https://code.claude.com/docs/en/plugins/loading#node-js-package-dependencies)）；這是 Claude Code 做的，不是外掛的腳本。
 - 外掛不內建生圖。使用者自己接了生圖服務的 MCP 伺服器時，skill 會把提示詞送到那個服務；沒接就不會連。
 - 腳本位置：`plugins/web-design/skills/designing-websites/scripts/`，安裝前可以直接閱讀。
 - Windows 上若沒有 `python3` 指令，請改用 `python` 執行 `.py` 腳本（這時不符合上面的預先核准，每次會先問）。
