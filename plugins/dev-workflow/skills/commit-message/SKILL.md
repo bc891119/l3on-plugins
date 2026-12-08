@@ -19,7 +19,7 @@ description: Conventional Commits 1.0.0 撰寫規範（type、subject、body、�
 <footer：BREAKING CHANGE: …、Refs: …>
 ```
 
-寬度一律以終端機欄數計：全形字算 2 欄、半形 1 欄（[UAX #11](https://www.unicode.org/reports/tr11/) 的 Wide／Fullwidth 在等寬字型佔兩倍寬）。交付前把訊息存成檔案檢查，沒有輸出才算通過：repo 有 `scripts/check_commit_msg.py`（commit-msg hook 用的那支）就跑 `python3 scripts/check_commit_msg.py msg.txt`，以 repo 的為準；沒有就跑 `python3 ${CLAUDE_SKILL_DIR}/check.py msg.txt`。
+寬度一律以終端機欄數計：全形字算 2 欄、半形 1 欄（[UAX #11](https://www.unicode.org/reports/tr11/) 的 Wide／Fullwidth 在等寬字型佔兩倍寬）。交付前把訊息存成檔案檢查，沒有輸出才算通過：repo 有 `scripts/check_commit_msg.py`（commit-msg hook 用的那支）就跑 `python3 scripts/check_commit_msg.py msg.txt`，以 repo 的為準；沒有就跑 `python3 "${CLAUDE_SKILL_DIR}/check.py" msg.txt`。
 
 ## Type
 
