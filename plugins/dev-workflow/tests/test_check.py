@@ -49,6 +49,18 @@ class CheckTest(unittest.TestCase):
     def test_body_width(self):
         self.assertFail("feat: add x\n\n" + "b" * 73 + "\n", "第 3 行 73 欄")
 
+    def test_url_does_not_count_towards_width(self):
+        self.assertPass(f"feat: add x\n\n{LONG_URL}\n")
+        self.assertPass(f"feat: add x\n\nRefs: {LONG_URL}\n")
+        self.assertFail(f"feat: add x\n\n{'b' * 73} {LONG_URL}\n", "第 3 行 74 欄，上限 72（網址不計）")
+
+    def test_fullwidth_text_after_url_still_counts(self):
+        # 中文行文的網址後面常直接接全形標點與文字，不能一起當成網址扣掉
+        self.assertFail(f"feat: add x\n\n詳見 https://example.com/x，{'字' * 40}\n", "第 3 行")
+
+    def test_non_url_is_not_exempt(self):
+        self.assertFail("feat: add x\n\ne.g./" + "b" * 80 + "\n", "第 3 行")
+
     def test_ai_attribution_any_case(self):
         for line in (
             "Co-Authored-By: Claude <noreply@anthropic.com>",

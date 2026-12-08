@@ -45,7 +45,7 @@ description: Conventional Commits 1.0.0 撰寫規範（type、subject、body、�
 
 subject 已足夠說明時省略（typo、版本升級、純搬移）。要寫時：
 
-- 與 subject 空一行；每行 ≤ 72 欄（中文約 36 字）換行（[Pro Git](https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project)：wrap to about 72），網址可超過。
+- 與 subject 空一行；每行 ≤ 72 欄（中文約 36 字）換行（[Pro Git](https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project)：wrap to about 72）；網址不能斷行，不計入寬度。
 - **寫 Why**：不改會怎樣（問題與症狀）→ 為何這樣解 → 捨棄的替代方案。What 看 diff 就有，不重複。
 - 用段落寫；只有多個彼此獨立的原因時才用 `- ` 條列（續行縮兩格），不用條列逐項羅列改動。
 - 現況用現在式描述，不寫「原本」「目前」「這次」。
