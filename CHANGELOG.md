@@ -11,6 +11,15 @@
 - `review-triage`：「grep 同類寫法一起修」與「既有問題不修進這次 commit」沒有取捨，現在 grep 到的地方也先分級；「只審本輪修正」沒說還沒 commit 時怎麼取出修正的 diff，補上修正前先 stage、修完存 `git diff`；2.08→1.32 是上限連同其他收斂做法的成果，改正歸因。
 - Evals：skill-creator 格式用這個 repo 的工具跑不了，改成 `claude plugin eval` 格式並移到 `evals/`；範例 diff 的 hunk 標頭錯誤一併修正，新增 `commit-message-why`。
 
+## web-design 2.4.1 - 2026-12-08
+
+### Fixed
+
+- `export_logo.py`：Ubuntu 22.04／24.04 照說明 `apt install imagemagick` 裝的是 ImageMagick 6，只有 `convert` 沒有 `magick`，腳本仍說找不到轉檔工具。現在也找 `convert`（Windows 除外，內建的 `convert.exe` 是磁碟工具）。輸出資料夾建不了時印 traceback、結束碼 1，現在印原因、結束碼 2。
+- `contrast.py`：讀不了開頭有 BOM 的色票檔（記事本存的檔）。
+- `verifying-ui` 範例 `visitAndCheck`：用 Playwright 標為不建議的 `waitUntil: 'networkidle'`，計時器之後才畫出的內容等不到。現在第三個參數傳關鍵元素，等它們看得到再掃，掃完再查一次腳本錯誤；已複製範例的專案要補這個參數。
+- repo 首頁 README〈這個外掛會做什麼〉：對外連線漏列截圖與掃描時開啟的網址，以及安裝外掛時 Claude Code 從 npm registry 裝相依套件。
+
 ## dev-workflow 1.0.0 - 2026-11-28
 
 ### Added
