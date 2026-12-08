@@ -5,7 +5,7 @@
   python3 export_logo.py logo.svg out/ [--favicon favicon.svg] [--touch-bg <色值>]
 
 --favicon 給簡化版 SVG 時，16/32/48 與 favicon.ico 用簡化版產出（小尺寸看得清楚）。
-需要任一 SVG 轉檔工具：cairosvg、rsvg-convert、ImageMagick（magick）或 Inkscape，依此順序找。
+需要任一 SVG 轉檔工具：cairosvg、rsvg-convert、ImageMagick（7 版的 magick，或 6 版的 convert）或 Inkscape，依此順序找。
 --touch-bg 只接受 #rgb 或 #rrggbb（四種轉檔工具都接受的寫法），預設 #ffffff。
 ICO 用標準函式庫組成（PNG 內嵌格式，瀏覽器與 Windows Vista 以上都支援）。
 
@@ -33,7 +33,10 @@ INSTALL_HELP = """找不到 SVG 轉檔工具。安裝任一個後重跑：
 
 def find_converter():
     """回傳 (工具名, 路徑)；順序依輸出品質與安裝容易度。"""
-    for name in ("cairosvg", "rsvg-convert", "magick", "inkscape"):
+    # ImageMagick 6（Ubuntu 24.04 以前的 apt 版本）沒有 magick，只有 convert。
+    # Windows 內建的 convert.exe 是磁碟格式轉換工具，所以 Windows 不找 convert。
+    names = ["cairosvg", "rsvg-convert", "magick"] + ([] if os.name == "nt" else ["convert"]) + ["inkscape"]
+    for name in names:
         path = shutil.which(name)
         if path:
             return name, path
@@ -48,7 +51,7 @@ def command(tool, path, svg, png, size, background):
     if tool == "rsvg-convert":
         cmd = [path, "-w", s, "-h", s, "-o", png]
         return cmd + (["--background-color", background] if background else []) + [svg]
-    if tool == "magick":
+    if tool in ("magick", "convert"):  # 6 版的 convert 參數與 7 版的 magick 相同
         # -background 要放在讀檔前才會套用到 SVG 的透明區域
         return [path, "-background", background or "none", svg, "-resize", f"{s}x{s}"] + (["-flatten"] if background else []) + [png]
     cmd = [path, svg, "--export-type=png", f"--export-filename={png}", "-w", s, "-h", s]

@@ -41,7 +41,7 @@ L3ON 的 Claude Code 外掛市集。
 - Python 3（對比檢查、logo 匯出與 commit message 檢查腳本，只用標準函式庫）
 - Node.js 與 npm（截圖與無障礙掃描腳本；Playwright 與 axe-core 由外掛的 `package-lock.json` 鎖版，安裝外掛時自動裝好）
 - Chromium：第一次用截圖或無障礙掃描時下載一次（下載約 330MB、解壓後約 680MB，Linux x64 實測），腳本會印出指令
-- logo 匯出另需任一 SVG 轉檔工具：cairosvg、rsvg-convert、ImageMagick 或 Inkscape（沒有時腳本會印出安裝方式）
+- logo 匯出另需任一 SVG 轉檔工具：cairosvg、rsvg-convert、ImageMagick（6 或 7 版）或 Inkscape（沒有時腳本會印出安裝方式）
 - 專案的畫面驗收測試：專案自己安裝 `@playwright/test` 與 `@axe-core/playwright`（skill 會引導，並要求鎖精確版本）
 
 ## 這個外掛會做什麼
