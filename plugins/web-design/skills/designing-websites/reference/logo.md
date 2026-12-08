@@ -39,7 +39,7 @@ Logo 進度：
 
 ## 交付清單
 
-用本 skill 的 `scripts/export_logo.py`（完整路徑見 SKILL.md〈腳本〉）產出點陣檔：`export_logo.py logo.svg <輸出資料夾> --favicon favicon.svg`；SVG 版本手動整理：
+照 SKILL.md〈腳本〉的 `export_logo.py` 完整指令產出點陣檔（輸入 `logo.svg`，加 `--favicon favicon.svg`）；SVG 版本手動整理：
 
 ```
 logo/
