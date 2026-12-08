@@ -47,8 +47,10 @@ def main() -> int:
             problems.append(f"第 {n} 行 {width(line)} 欄，上限 {BODY_MAX}")
         if line.lstrip().startswith(FORBIDDEN):
             problems.append(f"第 {n} 行：不加 AI 署名")
-    print("\n".join(problems))
-    return 1 if problems else 0
+    if problems:
+        print("\n".join(problems))
+        return 1
+    return 0
 
 
 if __name__ == "__main__":

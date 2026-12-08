@@ -71,6 +71,7 @@ claude plugin update web-design@l3on-plugins    # 更新已安裝的外掛
 claude plugin validate .                    # 檢查市集與外掛格式
 claude plugin eval plugins/web-design --judge-model sonnet --threshold 0.8   # 跑 evals（有外掛 vs 無外掛），報告在 plugins/web-design/evals/results/；llm 類評分條件由 AI 判定，單次結果會浮動，看多次執行的平均
 (cd plugins/web-design && claude plugin eval . --eval-dir evals-exec --scaffold --allow-tools Bash --judge-model sonnet)   # 實際執行腳本的案例；需要 sandbox（Linux：bubblewrap 與 socat）
+python3 -m unittest discover -s plugins/dev-workflow/tests     # check.py 的測試
 ```
 
 ## 授權
