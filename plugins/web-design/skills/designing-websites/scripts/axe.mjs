@@ -58,6 +58,8 @@ for (const { target, url } of pages) {
     const page = await context.newPage()
     const errors = collectErrors(page)
     try {
+      // 用 networkidle：任意網址沒有可以等的關鍵元素。Playwright 不建議在測試裡這樣等（page.goto 的 waitUntil 說明），
+      // 專案驗收測試照 verifying-ui 用 web-first assertion 等關鍵元素
       const response = await page.goto(url, { waitUntil: 'networkidle', timeout: NAV_TIMEOUT })
       if (response && response.status() >= 400) throw new Error(`HTTP ${response.status()}`)
       await page.evaluate(() => document.fonts.ready)
