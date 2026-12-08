@@ -34,4 +34,7 @@ Commit message 規範與 code review 分級。需求說明見 [repo 首頁](http
 
 ## Evals
 
-`skills/review-triage/evals/evals.json` 是 [skill-creator](https://github.com/anthropics/claude-plugins-official) 的格式，用 skill-creator 跑有 skill 與沒有 skill 的對照。
+```bash
+claude plugin eval . --judge-model sonnet
+python3 -m unittest discover -s tests   # check.py 的測試
+```
