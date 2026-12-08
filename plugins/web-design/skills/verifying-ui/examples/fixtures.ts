@@ -4,7 +4,7 @@
  * （https://playwright.dev/docs/test-fixtures）。需要 @playwright/test 與 @axe-core/playwright。
  */
 import AxeBuilder from '@axe-core/playwright'
-import { test as base, expect, type Page, type TestInfo } from '@playwright/test'
+import { test as base, expect, type Locator, type Page, type TestInfo } from '@playwright/test'
 
 /** 收集 console error、未捕捉的例外、失敗請求與 5xx。 */
 export function watchPage(page: Page) {
@@ -153,15 +153,21 @@ export async function checkPage(page: Page, testInfo: TestInfo, name: string) {
 }
 
 /**
- * 開啟頁面、確認真的到達（SPA 對任何路徑都回 200，也可能被導向其他頁）、沒有腳本錯誤，再做版面與無障礙檢查。
- * 腳本錯誤讓一塊畫面沒畫出來時，版面與 axe 都會少掃元素而回報通過，所以 problems 不為空就直接失敗、不往下掃。
+ * 開啟頁面、確認真的到達（SPA 對任何路徑都回 200，也可能被導向其他頁）、關鍵元素看得到、沒有腳本錯誤，再做版面與無障礙檢查。
+ * 腳本錯誤讓一塊畫面沒畫出來時，版面與 axe 都會少掃元素而回報通過，所以 problems 不為空就直接失敗、不往下掃；掃完再檢查一次。
+ * 等待靠 ready 的 web-first assertion，不用 waitUntil: 'networkidle'（Playwright 標為 DISCOURAGED：
+ * https://playwright.dev/docs/api/class-page#page-goto）。
  */
-export async function visitAndCheck(page: Page, testInfo: TestInfo, path: string, name: string, problems: string[]) {
-  const response = await page.goto(path, { waitUntil: 'networkidle' })
+export async function visitAndCheck(page: Page, testInfo: TestInfo, path: string, name: string, problems: string[], ready: Locator[]) {
+  if (ready.length === 0) throw new Error(`${path}：ready 至少給一個關鍵元素，其中要有資料載入後才出現的元素`)
+  const response = await page.goto(path)
   expect.soft(response?.status(), `${path} 狀態碼`).toBeLessThan(400)
   expect(new URL(page.url()).pathname).toBe(path)
+  for (const element of ready) await expect(element, `${path} 關鍵元素`).toBeVisible()
   expect(problems, `${path} console error、例外與失敗請求`).toEqual([])
   await checkPage(page, testInfo, name)
+  // 關鍵元素出現後才發生的腳本錯誤（計時器、延後載入的元件）在掃描期間才會進來，掃完再檢查一次
+  expect(problems, `${path} 檢查期間的 console error、例外與失敗請求`).toEqual([])
 }
 
 export type Device = 'desktop' | 'mobile'
@@ -179,8 +185,10 @@ interface Fixtures {
   externalRequests: string[]
   /** 對指定頁面截圖並檢查版面與無障礙；截圖檔名自動加上 -desktop／-mobile。 */
   checkPage: (target: Page, name: string) => Promise<void>
-  /** 用 page 開啟 path，先確認 problems 為空再檢查；截圖檔名同 checkPage。 */
-  visitAndCheck: (path: string, name: string) => Promise<void>
+  /** 用 page 開啟 path，等 ready 的關鍵元素看得到、確認 problems 為空再檢查；截圖檔名同 checkPage。
+   * ready 至少要有一個資料載入後才出現的元素：頂列與 main 這類外框通常先畫出來，只等它們會掃到骨架畫面。
+   * 例：await visitAndCheck('/orders', 'orders', [page.getByRole('banner'), page.getByRole('row').nth(1)]) */
+  visitAndCheck: (path: string, name: string, ready: Locator[]) => Promise<void>
 }
 
 export const test = base.extend<Options & Fixtures>({
@@ -196,7 +204,7 @@ export const test = base.extend<Options & Fixtures>({
     await use((target, name) => checkPage(target, testInfo, `${name}-${device}`))
   },
   visitAndCheck: async ({ page, device, problems }, use, testInfo) => {
-    await use((path, name) => visitAndCheck(page, testInfo, path, `${name}-${device}`, problems))
+    await use((path, name, ready) => visitAndCheck(page, testInfo, path, `${name}-${device}`, problems, ready))
   },
 })
 

@@ -39,7 +39,7 @@ user-invocable: false
 
 - 長期有價值的放專案測試目錄；一次性的放不進版控的子目錄。截圖輸出用 `--output <暫存目錄>/<本次名稱>`：Playwright 開跑前會清空這個目錄，所以每次用各自的子目錄，不要指到放了其他東西的目錄。
 - 登入用 setup project 存 storageState 重複使用，狀態檔不進版控（含 session cookie；[官方](https://playwright.dev/docs/auth)）；不同身分各存一份，跨系統流程開兩個 browser context。
-- 定位用 getByRole / getByLabel / getByText，不用 CSS class；等待用 web-first assertion（`await expect(...).toBeVisible()`），不用固定 sleep（[官方](https://playwright.dev/docs/best-practices)）。
+- 定位用 getByRole / getByLabel / getByText，不用 CSS class；等待用 web-first assertion（`await expect(...).toBeVisible()`），不用固定 sleep（[官方](https://playwright.dev/docs/best-practices)），也不用 `waitUntil: 'networkidle'`（[官方標為不建議](https://playwright.dev/docs/api/class-page#page-goto)）。
 - 測試預設模擬淺色系統（`colorScheme` 預設 `light`，[官方 API](https://playwright.dev/docs/api/class-browser#browser-new-context-option-color-scheme)）。網站支援深色模式時，加一個 `use.colorScheme: 'dark'` 的 project 再跑一輪；不支援時確認頁面已鎖成淺色。
 - 每個情境：桌機 1440 與手機 390 截整頁圖（fullPage），或逐一捲到每個互動區塊再截；只截第一屏不算看過。改到版面時另跑 768。尺寸用兩個 project 的 `use.viewport` 設定，測試裡不寫尺寸迴圈（[官方](https://playwright.dev/docs/test-projects)）。外殼固定在視窗內、由內層面板捲動的版面，fullPage 只拍得到一個視窗，要先把視窗拉高再截（範例的 `screenshotAll`）。
 - 收集 console error、未捕捉的例外（pageerror）、failed request，記錄 /api status，並在測試裡 assert 為空（範例的 `visitAndCheck` 掃描前會先檢查 `problems` fixture）；預期中的錯誤（負向情境的 4xx）逐條從 `problems` 排除後自己 assert、再呼叫 `checkPage`，不整個關掉。
@@ -52,7 +52,7 @@ user-invocable: false
 
 範例實作：[examples/fixtures.ts](examples/fixtures.ts)（`test.extend` 包成 fixture），複製到專案的測試目錄後依專案調整。
 
-**先確認頁面真的畫出來，下面的檢查才有意義。** 版面檢查與 axe 都只看畫面上有的元素：腳本錯誤讓頂列或一整塊沒畫出來時，元素變少，結果反而是「違規 0」。所以每個情境在掃描前先做兩件事：assert 沒有 console error 與 pageerror（範例的 `visitAndCheck` 已內建；直接用 `checkPage` 時自己 assert `problems`）；assert 關鍵元素看得到（頂列、主要內容、主要按鈕，用 `getByRole` 加 `toBeVisible()`）。任一項失敗就先修，不看後面的數字。
+**先確認頁面真的畫出來，下面的檢查才有意義。** 版面檢查與 axe 都只看畫面上有的元素：腳本錯誤讓頂列或一整塊沒畫出來時，元素變少，結果反而是「違規 0」。所以每個情境在掃描前先做兩件事：assert 沒有 console error 與 pageerror（範例的 `visitAndCheck` 已內建；直接用 `checkPage` 時自己 assert `problems`）；assert 關鍵元素看得到（頂列、主要內容、主要按鈕，用 `getByRole` 加 `toBeVisible()`，其中至少一個要等資料載入後才出現，例如列表第一列；外框先畫出來，只等它會掃到骨架畫面。`visitAndCheck` 的第三個參數傳這些元素）。任一項失敗就先修，不看後面的數字。
 
 - 可見互動元素兩兩不重疊。要用 `checkVisibility()` 排除收合的 `<details>`，並扣掉祖先裁切的範圍，否則會大量誤報。
 - 文字不溢出容器（scrollWidth ≤ clientWidth，刻意 truncate 的除外）。
