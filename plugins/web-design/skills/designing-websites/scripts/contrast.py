@@ -111,7 +111,7 @@ def main(argv):
         print(__doc__, file=sys.stderr)
         return 2
     try:
-        with open(argv[0], encoding="utf-8") as f:
+        with open(argv[0], encoding="utf-8-sig") as f:  # 記事本存的檔開頭有 BOM
             lines = f.readlines()
     except (OSError, UnicodeDecodeError) as e:
         print(f"讀不到檔案「{argv[0]}」：{e}", file=sys.stderr)
