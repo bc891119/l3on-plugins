@@ -3,6 +3,16 @@
 本檔格式依 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，版本號依 [Semantic Versioning](https://semver.org/lang/zh-TW/)。
 各外掛獨立編號，git tag 為 `<外掛名>--v<版本>`。
 
+## dev-workflow 1.0.3 - 2026-12-08
+
+### Fixed
+
+- `commit-message`：開頭說專案 CLAUDE.md 可以加嚴「影響範圍」，但〈影響範圍〉本來就是本 skill 的規則。例子改成「共用模組的定義」。
+
+### Changed
+
+- `review-triage`：grep 同類的那句不再重述〈分級〉；「diff 存好再 stage」讀起來和〈再審〉的「修正前先 stage」衝突，改寫成先存本輪 diff；級別名稱統一為「B 不擋提交」。`commit-message`：刪掉 tag 那句的重複說明。
+
 ## web-design 2.4.2 - 2026-12-08
 
 ### Fixed

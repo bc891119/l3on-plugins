@@ -1,7 +1,7 @@
 {
   "name": "dev-workflow",
   "description": "Commit message rules (Conventional Commits with a width checker) and pre-commit code review triage. Skills are written in Traditional Chinese. Commit message 規範與 code review 分級。",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": {
     "name": "L3ON"
   },
