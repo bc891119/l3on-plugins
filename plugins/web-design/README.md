@@ -17,8 +17,8 @@ A Claude Code plugin for designing websites with a human in the loop, and verify
 
 | Skill | 用途 |
 |---|---|
-| `web-design:designing-websites` | 收素材 → 調研 → 資訊分層 → 2～3 個方向稿 → 退件 → 定案 `DESIGN-SYSTEM.md` → 素材與 logo → 驗證。含方向稿通過條件與換題測試、使用者全權委託時的獨立審查、圖示用法、WCAG 2.2 AA 檢查、素材授權紀錄、SVG logo 匯出 |
-| `web-design:verifying-ui` | 用專案鎖版的 Playwright 驗證畫面：通過條件、桌機／手機截圖、版面與 axe 檢查、視覺回歸 |
+| `web-design:designing-websites` | 收素材 → 調研 → 資訊分層 → 2～3 個方向稿 → 退件 → 定案 `DESIGN-SYSTEM.md` → 素材與 logo → 驗證。含方向稿通過條件與換題測試、使用者全權委託時的獨立審查、圖示用法、WCAG 2.2 AA 檢查、素材搜尋與授權紀錄、SVG logo 與 favicon 產出 |
+| `web-design:verifying-ui` | 用專案鎖版的 Playwright 驗證畫面：通過條件、桌機／手機截圖、版面與 axe 檢查、視覺回歸；Claude 自動載入，不出現在 `/` 選單 |
 
 ## Agents
 

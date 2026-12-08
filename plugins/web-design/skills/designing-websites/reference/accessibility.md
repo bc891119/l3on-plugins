@@ -5,7 +5,6 @@
 - 設計期就要決定的項目
 - 工具抓不到、要人工看的項目
 - 台灣政府網站的標章檢測
-- 常見錯誤
 
 ## 基準
 
@@ -48,13 +47,10 @@ W3C：「No tool alone can determine if a site meets accessibility standards.」
 - [ ] 連結文字自己看得懂（不是「點此」）
 - [ ] 能跳過每頁重複的區塊（2.4.1）：「跳到主要內容」連結、地標（`<main>`、`<nav>`）或區塊標題都算（[W3C](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html)）
 - [ ] 必填欄位有文字或符號標示，不只靠顏色
+- [ ] 拖曳操作都有點擊替代（2.5.7）；axe 標為需人工判斷的目標尺寸（2.5.8）逐個看
 - [ ] 影片有字幕、純音訊有文字稿（有影音內容時）
 - [ ] 用螢幕報讀軟體走一次主要流程（Windows 用 NVDA、macOS／iOS 用 VoiceOver）：Claude 無法代做，交付時列為「待人工確認」並說明要走哪幾個流程
 
 ## 台灣政府網站的標章檢測
 
 要申請無障礙標章的網站，axe 通過不等於數位發展部的檢測工具 Freego 通過（兩者規則不同）：交付前請使用者跑 Freego，Claude 依報告修正；流程與工具版本以[官網](https://accessibility.moda.gov.tw/)公告為準。
-
-## 常見錯誤
-
-placeholder 當標籤、淺灰說明文字（#999 白底只有 2.8:1）、拿掉 `outline` 沒補焦點樣式、照片上的字沒有遮罩；對應的準則見上表。

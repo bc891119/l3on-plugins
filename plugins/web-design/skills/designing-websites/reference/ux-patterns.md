@@ -25,12 +25,11 @@
 | 一行收著 | 只佔一行，按了原地展開 | 收合列（「附件（3）」）、摘要列、小選單 |
 | 按了才有 | 第一屏只留入口 | 抽屜、對話框、分頁、另一頁 |
 
-怎麼分（依 NN/g〈[Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/)〉：常用的功能要一開始就看得到，進階或少用的延後，而且怎麼進到下一層要很明顯）：
+怎麼分（依 NN/g〈[Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/)〉：常用的功能要一開始就看得到，進階或少用的延後）：
 
 - **使用頻率**：每次任務都用到 → 一直在；多數任務會用 → 就在旁邊；偶爾用 → 一行收著；少用、設定類、一次性 → 按了才有。改版有使用統計就用統計；沒有就從任務推，並在表上標「推測」。
 - **藏起來的代價**：要邊做邊對照的東西（例：報修單與它的處理進度）不要收到看不見的地方；會影響結果的設定（例：篩選的日期範圍）收起來時，至少留一行顯示目前的值；狀態、錯誤、進行中的工作不能收。
 - **入口**：收起來的東西要有看得到、寫明內容的入口，能附數量更好（「留言（12）」）。不靠滑鼠移上去才出現，不用只寫「更多」的入口。
-- **第一層寧少**：要把一項放進「一直在」，要說得出它每次任務都用到。
 
 規則：
 
@@ -51,7 +50,7 @@
 圖示是介面的一部分，在方向稿階段就決定，不是最後才補的素材。
 
 - **作用**：幫人掃視與辨認操作。不是代替文字，也不是減少資訊量的手段；資訊量靠〈資訊分層〉處理，圖示負責讓留下來的東西好找。
-- **要有一直看得到的文字標籤**，不靠滑鼠移上去才出現（觸控裝置沒有滑鼠移入）。依據 NN/g〈[Icon Usability](https://www.nngroup.com/articles/icon-usability/)〉：接近人人都懂的圖示只有首頁、列印、搜尋幾個，其餘都要靠標籤說明它在這裡的意思。
+- **要有一直看得到的文字標籤**（觸控裝置沒有滑鼠移入，不能靠移上去才出現）。依據 NN/g〈[Icon Usability](https://www.nngroup.com/articles/icon-usability/)〉：接近人人都懂的圖示只有首頁、列印、搜尋幾個，其餘都要靠標籤說明它在這裡的意思。
 - **純圖示按鈕**只在兩種情況用：上述幾個普遍認得的圖示（關閉對話框的 ✕ 不在該文所列，是業界慣例，也可以）；或旁邊已經有文字當它的標籤（例：「這篇說明有幫助嗎？」後面的讚與倒讚）。兩種都要有 `aria-label` 與 tooltip。
 - **該放**：導覽與頂列、每個畫面的主要動作、工具列上重複出現的操作（複製、下載、釘選）、狀態與提醒（搭配文字，不只靠顏色）、上傳區、用來分辨類型的地方（檔案類型、通知種類）。
 - **不該放**：內文與標題裡、長清單每一列都重複同一個圖示（沒有資訊）、純裝飾。
@@ -64,11 +63,11 @@
 下面是可用性研究的結論，管的是好不好用，不管長相；版型、風格、放不放圖由方向決定。
 
 - **Landing／官網首頁**：第一屏看得出這是什麼、能做什麼；按鈕文字寫明按了會怎樣；什麼都強調等於沒強調（[NN/g](https://www.nngroup.com/articles/homepage-design-principles/)）。行動版第一屏也要看得到主要按鈕。
-- **表單**：單欄排列，相關的短欄位（縣市與郵遞區號、年月日）可同列（[Baymard](https://baymard.com/blog/avoid-multi-column-forms)）；標籤預設放欄位正上方，極長的桌機表單可放在欄位旁邊（[NN/g](https://www.nngroup.com/articles/web-form-design/)）；必填欄位都標出來；選填欄位 Baymard 建議結帳與長的註冊表單也標（兩種都標，[Baymard](https://baymard.com/blog/required-optional-form-fields)），NN/g 認為標了是加分（"nice perk"，[NN/g](https://www.nngroup.com/articles/required-fields/)）；錯誤多半等離開欄位後才顯示，新密碼這類複雜輸入可以邊打邊驗（[NN/g](https://www.nngroup.com/articles/errors-forms-design-guidelines/)）；送出按鈕寫出結果（「建立帳號」而非「送出」）。
+- **表單**：單欄排列，相關的短欄位（縣市與郵遞區號、年月日）可同列（[Baymard](https://baymard.com/blog/avoid-multi-column-forms)）；標籤預設放欄位正上方，極長的桌機表單可放在欄位旁邊（[NN/g](https://www.nngroup.com/articles/web-form-design/)）；必填欄位都標出來；選填欄位 Baymard 建議結帳與長的註冊表單也標（[Baymard](https://baymard.com/blog/required-optional-form-fields)），NN/g 認為標了是加分（"nice perk"，[NN/g](https://www.nngroup.com/articles/required-fields/)）；錯誤多半等離開欄位後才顯示，新密碼這類複雜輸入可以邊打邊驗（[NN/g](https://www.nngroup.com/articles/errors-forms-design-guidelines/)）；送出按鈕寫出結果（「建立帳號」而非「送出」）。
 - **儀表板／工具型產品**：最常用的任務放在第一層，其餘照〈資訊分層〉收；分組先試留白，不夠再加框（[NN/g](https://www.nngroup.com/articles/common-region/)）；空狀態說明下一步；表格支援排序、篩選、欄寬。
 - **電商**：商品頁、搜尋、購物車、結帳依 [Baymard](https://baymard.com/research/methodology) 的研究（例如允許訪客結帳、運費提早揭露、商品圖可放大）。做電商時上網查 Baymard 對應主題的公開文章。
 - **內容／文件**：閱讀欄寬以約 40 個全形字為參考值（[DADS](https://design.digital.go.jp/dads/foundations/typography/accessibility/)；WCAG 1.4.8 是 AAA），有摘要、標題幫助閱讀時可以更寬；目錄可跳轉；標題層級清楚。
-- **有子頁的區塊**（例：「服務項目」底下有幾頁）：內頁要有區域導覽，列出同一區的其他頁並標出目前這頁，讓人知道自己在哪、旁邊還有什麼。桌機放在全域導覽正下方（橫排）或內容左側；醒目程度低於全域導覽，視覺層級跟著資訊層級。它佔版面，子頁很少、使用者多半直接找特定頁時可以不放（[NN/g](https://www.nngroup.com/articles/local-navigation/)）。
+- **有子頁的區塊**（例：「服務項目」底下有幾頁）：內頁要有區域導覽，列出同一區的其他頁並標出目前這頁，讓人知道自己在哪、旁邊還有什麼。桌機放在全域導覽正下方（橫排）或內容左側；醒目程度低於全域導覽。它佔版面，子頁很少、使用者多半直接找特定頁時可以不放（[NN/g](https://www.nngroup.com/articles/local-navigation/)）。
 
 ## 中文排版
 
@@ -84,8 +83,7 @@
 
 ## 元件與互動慣例
 
-- 一個頁面避免放多個主要（預設樣式）按鈕，主要動作多了反而不知道下一步按哪個；危險、難復原的動作要和一般按鈕分得出來，不只靠紅色（[GOV.UK](https://design-system.service.gov.uk/components/button/)）。
-- 圖示搭配一直看得到的文字；純圖示按鈕的條件見〈圖示〉。
+- 一個頁面避免放多個主要（預設樣式）按鈕，主要按鈕多了反而不知道下一步按哪個；危險、難復原的動作要和一般按鈕分得出來，不只靠紅色（[GOV.UK](https://design-system.service.gov.uk/components/button/)）。
 - 動效要有目的；時長約 100～500ms，越常出現的越短（[NN/g](https://www.nngroup.com/articles/animation-duration/)）；自動播放與減少動態見 accessibility.md（2.2.2）。
-- 深色模式：每個 token 有深色值，不一定是淺色的反轉（有些顏色反轉、有些不反轉）；疊在前面的介面（popover、sheet）用較亮的底色，讓它看起來浮在前面（[Apple HIG](https://developer.apple.com/design/human-interface-guidelines/dark-mode) 的 base／elevated）。
+- 深色模式：每個 token 有深色值，不一定是淺色的反轉；疊在前面的介面（popover、sheet）用較亮的底色，讓它看起來浮在前面（[Apple HIG](https://developer.apple.com/design/human-interface-guidelines/dark-mode) 的 base／elevated）。
 - RWD：各寬度都能用，不出現雙向捲動（accessibility.md 的 1.4.10）。
