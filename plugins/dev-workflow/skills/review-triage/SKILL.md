@@ -34,11 +34,15 @@ user-invocable: false
 - 修同一類問題的所有地方，不只改被點到的那行：先 grep 同樣寫法。grep 到的地方一樣先分：這次改到的一起修；修改前就存在、這次沒動的列為「既有問題」，不修進這次的 commit
 - 修根本原因；不用清空全域狀態、畫面特判之類的繞路
 - 不額外加「為以後準備」的機制
-- 修完重跑專案流程指定的驗證，改到新檔案就重新 stage 並 git status
+- 修完重跑專案流程指定的驗證；等〈再審〉的 diff 存好再 stage，並 git status
 
 ## 再審
 
-只審本輪修正。把修正 diff 存到 scratchpad，交給 `dev-workflow:change-reviewer` subagent，連同已判定清單（不採納、B、既有問題），這些不重複提出。
+只審本輪修正，不重審全部。
+
+1. 修正前先 `git add -A`（不 commit），之後沒 stage 的部分就是本輪修正
+2. 修完，新檔先 `git add -N <檔案>`（[intent-to-add](https://git-scm.com/docs/git-add)），再 `git diff > <scratchpad>/review-round-<N>.diff`
+3. 把檔案路徑交給 `dev-workflow:change-reviewer` subagent，連同已判定清單（不採納、B、既有問題），這些不重複提出；它不能跑 git，所以 diff 要先存成檔案
 
 ## 停止
 
