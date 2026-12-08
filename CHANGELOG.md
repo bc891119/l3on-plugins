@@ -3,6 +3,12 @@
 本檔格式依 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，版本號依 [Semantic Versioning](https://semver.org/lang/zh-TW/)。
 各外掛獨立編號，git tag 為 `<外掛名>--v<版本>`。
 
+## dev-workflow 1.0.2 - 2026-12-08
+
+### Changed
+
+- `commit-message`：新增〈一個 commit 一件事〉，一個問題一個 commit（Pro Git），body 變長是該拆的訊號（git SubmittingPatches），發版另成 `chore(release): <版本>` commit、tag 打在它上面。英文標題以 50 字元為軟上限、72 欄為硬上限；兩件無關的事不再接成一句。新增 eval `split-unrelated-changes`。
+
 ## dev-workflow 1.0.1 - 2026-12-08
 
 ### Fixed
