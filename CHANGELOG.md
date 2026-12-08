@@ -3,6 +3,14 @@
 本檔格式依 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，版本號依 [Semantic Versioning](https://semver.org/lang/zh-TW/)。
 各外掛獨立編號，git tag 為 `<外掛名>--v<版本>`。
 
+## dev-workflow 1.0.1 - 2026-12-08
+
+### Fixed
+
+- `check.py`：擋不住小寫的 `Co-authored-by`（GitHub 文件的寫法）與前面有 emoji 的 `🤖 Generated with`；網址在行中時整行算超寬，`e.g./…` 這類不是網址的長行反而放行；通過時多印一個空行。現在不分大小寫、扣掉網址再算寬度、通過時不輸出。新增測試 `tests/test_check.py`。
+- `review-triage`：「grep 同類寫法一起修」與「既有問題不修進這次 commit」沒有取捨，現在 grep 到的地方也先分級；「只審本輪修正」沒說還沒 commit 時怎麼取出修正的 diff，補上修正前先 stage、修完存 `git diff`；2.08→1.32 是上限連同其他收斂做法的成果，改正歸因。
+- Evals：skill-creator 格式用這個 repo 的工具跑不了，改成 `claude plugin eval` 格式並移到 `evals/`；範例 diff 的 hunk 標頭錯誤一併修正，新增 `commit-message-why`。
+
 ## dev-workflow 1.0.0 - 2026-11-28
 
 ### Added
