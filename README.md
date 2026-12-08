@@ -55,11 +55,12 @@ L3ON 的 Claude Code 外掛市集。
 
 ## 更新
 
-發行新版時會遞增 `plugins/web-design/.claude-plugin/plugin.json` 的 `version`，並記在 `CHANGELOG.md`。在 shell 執行：
+發行新版時會遞增 `plugins/<外掛>/.claude-plugin/plugin.json` 的 `version`，並記在 `CHANGELOG.md`。在 shell 執行：
 
 ```bash
 claude plugin marketplace update l3on-plugins   # 更新市集清單
 claude plugin update web-design@l3on-plugins    # 更新已安裝的外掛
+claude plugin update dev-workflow@l3on-plugins
 ```
 
 只跑第一行不會更新已安裝的外掛；也可以在 `/plugin` 的 Installed 分頁選 Update now。更新後在對話中執行 `/reload-plugins` 套用（[官方說明](https://code.claude.com/docs/en/plugins/install)）。
