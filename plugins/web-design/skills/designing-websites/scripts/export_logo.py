@@ -9,7 +9,7 @@
 --touch-bg 只接受 #rgb 或 #rrggbb（四種轉檔工具都接受的寫法），預設 #ffffff。
 ICO 用標準函式庫組成（PNG 內嵌格式，瀏覽器與 Windows Vista 以上都支援）。
 
-結束碼：0 完成、1 轉檔失敗、2 用法或環境錯誤（色值不合法、找不到 SVG、沒有轉檔工具）。
+結束碼：0 完成、1 轉檔失敗、2 用法或環境錯誤（色值不合法、找不到 SVG、沒有轉檔工具、建不了輸出資料夾）。
 """
 import argparse
 import os
@@ -104,7 +104,10 @@ def main():
     converter = find_converter()
     if not converter:
         fail(INSTALL_HELP, 2)
-    os.makedirs(args.outdir, exist_ok=True)
+    try:
+        os.makedirs(args.outdir, exist_ok=True)
+    except OSError as e:
+        fail(f"建不了輸出資料夾「{args.outdir}」：{e}", 2)
     small_src = args.favicon or args.svg
 
     for s in LOGO_SIZES:
