@@ -11,7 +11,7 @@ description: Conventional Commits 1.0.0 撰寫規範（type、subject、body、�
 
 - 每個 commit 只放一個邏輯上獨立的變更，一個問題一個 commit（[Pro Git](https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project)）。同一個檔案裡有兩件事時，用 `git add -p` 分開 stage。
 - body 越寫越長、要分段講彼此無關的事，就表示該拆（[SubmittingPatches](https://git-scm.com/docs/SubmittingPatches)）。
-- 發版：修正與功能各自 commit，版本號與 CHANGELOG 另成一個 `chore(release): <版本>` commit，tag 打在它上面，指向版本號改變的那一版。這是 [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) 等發版工具的做法，git 本身沒有規定；專案有自己的發版流程就照專案。
+- 發版：修正與功能各自 commit，版本號與 CHANGELOG 另成一個 `chore(release): <版本>` commit，tag 打在它上面。這是 [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) 等發版工具的做法，git 本身沒有規定；專案有自己的發版流程就照專案。
 
 ## 格式
 

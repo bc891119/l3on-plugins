@@ -18,7 +18,7 @@ Commit message 規範與 code review 分級。需求說明見 [repo 首頁](http
 | Skill | 用途 |
 |---|---|
 | `dev-workflow:commit-message` | Conventional Commits 1.0.0 的 type、subject、body、影響範圍、footer 寫法與反例；附寬度檢查腳本 |
-| `dev-workflow:review-triage` | `/code-review` 結果的分級（擋提交／不擋／既有問題／不採納）、驗證、修正範圍、再審與最多 3 輪的停止條件；Claude 自動載入，不出現在 `/` 選單 |
+| `dev-workflow:review-triage` | `/code-review` 結果的分級（擋提交／不擋提交／既有問題／不採納）、驗證、修正範圍、再審與最多 3 輪的停止條件；Claude 自動載入，不出現在 `/` 選單 |
 
 ## Agents
 
