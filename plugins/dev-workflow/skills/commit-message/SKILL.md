@@ -7,6 +7,12 @@ description: Conventional Commits 1.0.0 撰寫規範（type、subject、body、�
 
 採 [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)。要不要自動 commit、提交前的檢查等流程規則由使用者或專案的 CLAUDE.md 決定；專案 CLAUDE.md 可加嚴本規範（例：卡號、影響範圍）。
 
+## 一個 commit 一件事
+
+- 每個 commit 只放一個邏輯上獨立的變更，一個問題一個 commit（[Pro Git](https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project)）。同一個檔案裡有兩件事時，用 `git add -p` 分開 stage。
+- body 越寫越長、要分段講彼此無關的事，就表示該拆（[SubmittingPatches](https://git-scm.com/docs/SubmittingPatches)）。
+- 發版：修正與功能各自 commit，版本號與 CHANGELOG 另成一個 `chore(release): <版本>` commit，tag 打在它上面，指向版本號改變的那一版。這是 [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) 等發版工具的做法，git 本身沒有規定；專案有自己的發版流程就照專案。
+
 ## 格式
 
 ```
@@ -25,7 +31,7 @@ description: Conventional Commits 1.0.0 撰寫規範（type、subject、body、�
 
 沿用 commitlint [`config-conventional`](https://github.com/conventional-changelog/commitlint/tree/master/%40commitlint/config-conventional)：`feat` `fix` `perf` `refactor` `docs` `test` `build` `ci` `style` `revert` `chore`，必填、小寫。
 
-- 一個 commit 同時有新功能與修正時，以使用者最在意的那個為準（通常 `feat`）。
+- 新功能與修正先照〈一個 commit 一件事〉拆開；同一段改動拆不開時，以使用者最在意的那個為準（通常 `feat`）。
 - `chore` 只用在沒有 src／test 變動的雜項；套件升級用 `build(deps)`。
 
 ## Scope
@@ -36,8 +42,8 @@ description: Conventional Commits 1.0.0 撰寫規範（type、subject、body、�
 
 - 寫「套用這個 commit 會怎樣」：中文用動詞開頭或「X 改為 Y」，不寫「修正了」「新增了」；英文用祈使句、首字小寫。
 - 描述行為或結果，不列檔名與函式名。
-- 整行（含 type）≤ 72 欄（硬上限）；中文描述以 30 個全形字為上限（約 66 欄）。Git 建議 50 字元（[git-commit DISCUSSION](https://git-scm.com/docs/git-commit#_discussion)），中文只放得下 22 字，所以改以 72 欄反推。
-- 兩件相關的事可用「，」接成一句；三件以上表示該拆 commit，或只寫最重要的。
+- 整行（含 type）英文以 50 字元為準（軟上限，[git-commit DISCUSSION](https://git-scm.com/docs/git-commit#_discussion)、[SubmittingPatches](https://git-scm.com/docs/SubmittingPatches)），72 欄是硬上限；check.py 只擋 72 欄，50 要自己看。中文描述以 30 個全形字為上限（約 66 欄）：50 欄的中文只放得下 22 字，所以改以 72 欄反推。
+- 同一件事的兩個面向可用「，」接成一句；要用「，」「and」接起兩件無關的事，表示該拆 commit。
 - 結尾不加標點；語言跟隨該 repo 既有 git log。
 - 卡號：專案要求且有卡時放在 type 之後（`feat: PROJ-123 問答集清單`）；沒卡就不寫號，也不寫「無卡號」。
 
