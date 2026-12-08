@@ -39,12 +39,12 @@ L3ON 的 Claude Code 外掛市集。
 
 - Claude Code；模型建議用 Sonnet 或 Opus。Haiku 在使用者全權委託的長流程會漏掉步驟（例：獨立審查）
 - Python 3（對比檢查、logo 匯出與 commit message 檢查腳本，只用標準函式庫）
-- Node.js 與 npm（截圖與無障礙掃描腳本；Playwright 與 axe-core 由外掛的 `package-lock.json` 鎖版，安裝外掛時自動裝好）
+- Node.js 與 npm（截圖與無障礙掃描腳本；Playwright 與 axe-core 由外掛的 `package-lock.json` 鎖版，見〈這些外掛會做什麼〉）
 - Chromium：第一次用截圖或無障礙掃描時下載一次（下載約 330MB、解壓後約 680MB，Linux x64 實測），腳本會印出指令
 - logo 匯出另需任一 SVG 轉檔工具：cairosvg、rsvg-convert、ImageMagick（6 或 7 版）或 Inkscape（沒有時腳本會印出安裝方式）
 - 專案的畫面驗收測試：專案自己安裝 `@playwright/test` 與 `@axe-core/playwright`（skill 會引導，並要求鎖精確版本）
 
-## 這個外掛會做什麼
+## 這些外掛會做什麼
 
 - 只有 skill（說明檔）、供 skill 呼叫的腳本，和兩個唯讀的審查用 agent（web-design 的只有 Read，dev-workflow 的有 Read、Grep、Glob）；沒有 hook、沒有 MCP 伺服器、沒有常駐程式，也不蒐集任何使用資料。dev-workflow 的 `check.py` 只讀訊息檔或 stdin，不連網。
 - `designing-websites` 用 `allowed-tools` 預先核准四支內附腳本的確切指令：叫用這個 skill 的那一輪執行它們不再逐次確認，下一則訊息起恢復原本的權限（[官方說明](https://code.claude.com/docs/en/skills)）。下載 Chromium 不在核准範圍，照舊要確認。
