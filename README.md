@@ -69,9 +69,10 @@ claude plugin update dev-workflow@l3on-plugins
 ## 開發
 
 ```bash
+git config core.hooksPath .githooks         # 每個 clone 要自己設一次，啟用 .githooks/
 (cd plugins/web-design && npm ci --ignore-scripts)   # 從本機路徑載入外掛時要自己裝一次
 claude plugin validate .                    # 檢查市集與外掛格式
-./scripts/check.sh                          # 提交前跑：格式、連結、版本、測試與 .claude/rules/conventions.md 標 check.sh 的寫法
+./scripts/check.sh                          # commit 時自動執行，沒過會擋下：格式、連結、版本、測試與 .claude/rules/conventions.md 標 check.sh 的寫法
 claude plugin eval plugins/web-design --judge-model sonnet --threshold 0.8   # 跑 evals（有外掛 vs 無外掛），報告在 plugins/web-design/evals/results/；llm 類評分條件由 AI 判定，單次結果會浮動，看多次執行的平均
 (cd plugins/web-design && claude plugin eval . --eval-dir evals-exec --scaffold --allow-tools Bash --judge-model sonnet)   # 實際執行腳本的案例；需要 sandbox（Linux：bubblewrap 與 socat）
 claude plugin eval plugins/dev-workflow --judge-model sonnet   # dev-workflow 的 evals

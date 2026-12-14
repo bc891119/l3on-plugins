@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Repo checks for l3on-plugins: official format, skill limits, links,
 # versions, tests, script syntax, evals and the check.sh rows of
-# .claude/rules/conventions.md. Run before committing.
+# .claude/rules/conventions.md. .githooks/pre-commit runs it on commit.
 # No -e: keep going and report every failed check.
 set -uo pipefail
 

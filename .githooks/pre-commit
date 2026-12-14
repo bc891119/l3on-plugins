@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# 執行 scripts/check.sh，沒過就擋下 commit。
+set -euo pipefail
+exec "$(git rev-parse --show-toplevel)/scripts/check.sh"
